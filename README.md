@@ -12,7 +12,7 @@
 
 ## 1. Goal of the Project
 
-The goal of **Workforce Pulse** is to develop a **cloud-based platform** that helps companies analyze their workforce, predict potential employee turnover, identify workload imbalances, and forecast future staffing requirements.
+The goal of **Smart Workforce Management & Prediction Platform** is to develop a **cloud-based platform** that helps companies analyze their workforce, predict potential employee turnover, identify workload imbalances, and forecast future staffing requirements.
 
 The platform aims to support better workforce planning and decision-making through **data analytics, machine learning, and an interactive dashboard**.
 
