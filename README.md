@@ -1,6 +1,4 @@
 # CLC-2026-Aghaei-Lumatov-Project-Proposal-Cloud-Computing-Winter-Term-2026
-
-# Workforce Pulse
 ### Smart Workforce Management & Prediction Platform
 ### Team
 - Fatemeh Aghaei
