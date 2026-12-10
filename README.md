@@ -81,7 +81,7 @@ These technologies will help us **deploy, manage, monitor, and scale** the appli
 |:---:|---|:---:|
 | 1 | Project proposal submission and architecture design | 14.12.2026 |
 | 2 | Proposal acceptance | 22.12.2026 |
-| 3 | Database setup and synthetic data preparation | 07.10.2027 |
+| 3 | Database setup and synthetic data preparation | 07.01.2027 |
 | 4 | Machine Learning model and analytics development | TBD |
 | 5 | Frontend and dashboard implementation | TBD |
 | 6 | Integration and application testing | TBD |
