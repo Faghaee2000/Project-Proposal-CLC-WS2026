@@ -29,7 +29,15 @@ We plan to develop a platform with the following features:
 - **What-If Simulation:** Simulate changes in employee attributes and analyze how they affect the predicted attrition risk.
 - **Interactive Dashboard:** Visualize workforce statistics, predictions, and analytical results.
 
-We will use the publicly available **HR People Analytics dataset** as our primary data source. The project will rely exclusively on this dataset without generating additional synthetic employee data.
+### Dataset
+
+We will use the publicly available **HR People Analytics** dataset as our primary data source.
+
+The dataset contains employee-related information, including age, department, job role, salary, job satisfaction, work experience, and attrition status.
+
+**Dataset Source:** [HR People Analytics Dataset](https://www.misata.studio/datasets/hr-people-analytics)
+
+
 
 ### What Already Exists and What We Will Build
 
