@@ -1,4 +1,4 @@
-# CLC-2026-Aghaei-Lumatov-Project-Proposal
+# CLC-2026-Project-Proposal
 #### Cloud-Computing-Winter-Term-2026
 
 
