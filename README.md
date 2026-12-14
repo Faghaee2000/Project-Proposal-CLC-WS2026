@@ -26,17 +26,16 @@ We plan to develop a platform with the following features:
 - **Employee Satisfaction Analysis:** Analyze job satisfaction, work environment satisfaction, and work-life balance.
 - **Career Development Analysis:** Analyze promotions, training, job roles, and career progression.
 - **Workforce Insights:** Identify patterns and potential workforce-related risks based on employee data.
-- **What-If Simulation:** Simulate changes in employee attributes and analyze how they affect the predicted attrition risk.
+- **What-If Simulation:** Simulate changes in selected employee attributes and analyze how they affect the model's predicted attrition risk.
 - **Interactive Dashboard:** Visualize workforce statistics, predictions, and analytical results.
 
 ### Dataset
 
 We will use the publicly available **IBM HR Analytics Employee Attrition & Performance** dataset as the primary data source for this project.
 
-The dataset contains employee-related information, including age, department, job role, salary, job satisfaction, work experience, and attrition status.
+The dataset contains employee-related information, including age, department, job role, salary, job satisfaction, work experience, and attrition status. The dataset consists of fictional employee records created by IBM data scientists.
 
 **Dataset Source:** [IBM HR Analytics Employee Attrition & Performance – Kaggle](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
-
 
 
 ### What Already Exists and What We Will Build
@@ -47,48 +46,64 @@ Our team will develop the workforce management application, including its **inte
 
 ## 3. High-Level Cloud Architecture
 
-The platform will consist of a **frontend, backend, database, and analytics components**.
+The platform will follow a **cloud-based architecture** consisting of a frontend, backend, database, analytics components, and monitoring services.
 
-The **React frontend** will communicate with the **FastAPI backend** through REST APIs. The backend will retrieve and process employee data stored in **PostgreSQL** and connect to the analytics and Machine Learning components. The results will be displayed in the dashboard.
+Users will access the application through a web browser. The **React frontend** will communicate with the **FastAPI backend** through secure HTTPS-based REST API requests.
 
-The Machine Learning model will analyze employee information and predict potential attrition risk. The What-If Simulation component will allow users to change selected employee attributes and observe how the predicted risk changes.
+The backend will retrieve employee data from **PostgreSQL** and coordinate the application's main functionalities:
 
-The application components will be **containerized using Docker** and **deployed with Kubernetes**. **Prometheus and Grafana** will be used to monitor application performance.
+- The **Employee Analytics** component will process employee data and generate workforce statistics.
+- The **Machine Learning Model**, developed using Scikit-learn, will predict employee attrition risk based on selected employee attributes.
+- The **What-If Simulation** component will allow users to modify selected input attributes and observe how the model's predicted attrition risk changes.
+
+The application components will be packaged into containers using **Docker** and deployed and managed through **Kubernetes** in a cloud environment.
+
+For application monitoring, **Prometheus** will collect relevant application metrics, while **Grafana** will visualize these metrics through monitoring dashboards.
 
 ### Architecture Diagram
 
 ```mermaid
 flowchart TD
-    A[User / Manager] --> B[React Dashboard]
-    B --> C[FastAPI Backend]
-    C --> D[(PostgreSQL Database)]
-    C --> E[Employee Analytics]
-    C --> F[Machine Learning Model]
-    F --> G[Attrition Prediction]
-    C --> H[What-If Simulation]
-    E --> C
-    G --> C
-    H --> C
-    C --> B
-    C --> I[Prometheus]
-    I --> J[Grafana]
-    K[Docker Containers] --> L[Kubernetes]
-    B -. deployed in .-> L
-    C -. deployed in .-> L
+    U[User / Manager] -->|HTTPS| FE[React Frontend]
+
+    subgraph CLOUD["Cloud Environment"]
+        subgraph K8S["Kubernetes Cluster"]
+            FE
+            BE[FastAPI Backend]
+            ML[Machine Learning Model]
+            AN[Employee Analytics]
+            WF[What-If Simulation]
+
+            BE --> ML
+            BE --> AN
+            BE --> WF
+        end
+
+        DB[(PostgreSQL Database)]
+        BE <--> DB
+
+        subgraph MON["Monitoring"]
+            P[Prometheus]
+            G[Grafana]
+            P --> G
+        end
+
+        BE -. Application Metrics .-> P
+    end
 ```
 
 ## 4. Relation to Cloud Computing
 
-The project demonstrates several **Cloud Computing concepts**:
+This project demonstrates several important **Cloud Computing concepts** through the deployment, management, and monitoring of a data-driven web application.
 
-- **Docker:** Containerization of application components.
-- **Kubernetes:** Container orchestration and deployment.
-- **Scalability:** Possibility to scale application components based on demand.
-- **Database Management:** Centralized storage and access to employee data using PostgreSQL.
-- **Monitoring:** Prometheus and Grafana for monitoring application performance.
-- **CI/CD:** GitHub Actions for automated testing and deployment workflows.
+- **Docker – Containerization:** Package the frontend and backend application components into containers to ensure consistent execution across environments.
+- **Kubernetes – Container Orchestration:** Deploy and manage application containers, services, and replicas within a Kubernetes cluster.
+- **Scalability:** Demonstrate how application components, particularly the backend, can be scaled by increasing or decreasing the number of running replicas.
+- **Database Management:** Use PostgreSQL as a centralized database for storing and accessing employee data.
+- **Monitoring and Observability:** Use Prometheus to collect application metrics and Grafana to visualize system performance.
+- **CI/CD:** Use GitHub Actions to automate testing and support the application build and deployment workflow.
 
-These technologies will help us **deploy, manage, monitor, and scale** the application in a cloud environment.
+By combining these technologies, the project demonstrates how a cloud-based application can be **deployed, managed, monitored, and scaled**.
 
 ## 5. Milestones
 
@@ -111,3 +126,7 @@ These technologies will help us **deploy, manage, monitor, and scale** the appli
 | **Fatemeh Aghaei** | Frontend development, dashboard design, data visualization, Machine Learning model, and employee analytics |
 | **Roman Iumatov** | Backend development, REST APIs, PostgreSQL database setup, data management, and backend integration |
 | **Both** | What-If Simulation, system integration, Docker, Kubernetes, cloud deployment, monitoring, testing, and documentation |
+
+---
+
+
