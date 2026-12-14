@@ -31,11 +31,11 @@ We plan to develop a platform with the following features:
 
 ### Dataset
 
-We will use the publicly available **HR People Analytics** dataset as our primary data source.
+We will use the publicly available **IBM HR Analytics Employee Attrition & Performance** dataset as the primary data source for this project.
 
 The dataset contains employee-related information, including age, department, job role, salary, job satisfaction, work experience, and attrition status.
 
-**Dataset Source:** [HR People Analytics Dataset](https://www.misata.studio/datasets/hr-people-analytics)
+**Dataset Source:** [IBM HR Analytics Employee Attrition & Performance – Kaggle](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
 
 
 
